@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Code &amp; Game Level 2 · Tutor Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<!-- 1) Texts: content/<lang>.js (?lang=xx, default English).
+        ?region=latam|brazil changes the course ID in the BO and the Lesson 1 video (default: latam).
+        Every step is open (unlocked: true in content/en.js); the checks still have to be passed. -->
+<script>
+  (function(){
+    var m = location.search.match(/[?&]lang=([a-z-]+)/i);
+    document.write('<script src="content/' + (m ? m[1].toLowerCase() : 'en') + '.js"><\/script>');
+  })();
+</script>
+<script>if (!window.EM2) document.write('<script src="content/en.js"><\/script>');</script>
+<!-- 2) The engine (no texts inside): safe storage, LMS bridge, dev/review mode only with ?dev=<reviewer key> -->
+<script src="assets/engine.js"></script>
+<!-- 3) Time per module (LMS fields time_* + TD time sheet), same file as the other course trainings -->
+<script src="assets/td-time.js"></script>
+<!-- Grouped review version: back to the course list -->
+<a href="../../index.html" style="position:fixed;left:16px;bottom:16px;z-index:60;background:#1f2433;color:#D3FF5F;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;padding:10px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)">&larr; All courses</a>
+</body>
+</html>

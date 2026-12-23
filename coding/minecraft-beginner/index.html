@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minecraft CraftForge Beginner · Tutor training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<!-- 1) Texts: content/<lang>.js. ?lang=xx forces a language; otherwise the region picks it (table below).
+        A missing language file falls back to English (content/en.js).
+        ?region=uk|usa|latam|br|pl|tr|cis|it|gcc|id changes the course ID. ?review=1 = review mode for the team. -->
+<script>
+  (function(){
+    var LANGS = { uk:'en', usa:'en', latam:'es', br:'pt', pl:'pl', tr:'tr', cis:'ru', it:'it', gcc:'ar', id:'id' };
+    var m = location.search.match(/[?&]lang=([a-z-]+)/i), rg = location.search.match(/[?&]region=([a-z]+)/i);
+    var lang = 'en';   // grouped review version: English only (the other language files are not included)
+    document.write('<script src="content/' + lang + '.js"><\/script>');
+  })();
+</script>
+<script>if (!window.EM2) document.write('<script src="content/en.js"><\/script>');</script>
+<!-- REVIEW STAGE: true = every step open and every check completed with the right answers, nothing saved or sent.
+     Set it to false (or delete the line) when the training goes to the tutors. -->
+<script>window.TRAINING_REVIEW = true;</script>
+<!-- VIDEO OF LESSON 1 (all languages). A Drive link must end in /preview: https://drive.google.com/file/d/ID/preview -->
+<script>window.LESSON1_VIDEO = 'videos/M1L1_Beginner.mp4';</script>
+<!-- 2) The engine (no texts inside) -->
+<script src="assets/engine.js"></script>
+<!-- Grouped review version: back to the course list -->
+<a href="../../index.html" style="position:fixed;left:16px;bottom:16px;z-index:60;background:#1f2433;color:#D3FF5F;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;padding:10px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)">&larr; All courses</a>
+</body>
+</html>
